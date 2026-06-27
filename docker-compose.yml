@@ -8,17 +8,19 @@ services:
       UPLOAD_DIR: /data/uploads/
     volumes:
       - percovitrine_data:/data
+    networks:
+      - proxy
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.percovitrine.rule=Host(`vitrine.perco.home`)"
-      - "traefik.http.routers.percovitrine.entrypoints=web"
+      - "traefik.http.routers.percovitrine.rule=Host(`vitrine.nas.percolouco.com`)"
+      - "traefik.http.routers.percovitrine.entrypoints=websecure"
+      - "traefik.http.routers.percovitrine.tls=true"
+      - "traefik.http.routers.percovitrine.tls.certresolver=letsencrypt"
       - "traefik.http.services.percovitrine.loadbalancer.server.port=80"
-    networks:
-      - traefik
 
 volumes:
   percovitrine_data:
 
 networks:
-  traefik:
+  proxy:
     external: true
